@@ -2,6 +2,7 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import { NavLink, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
 import { api, getToken, setToken } from './api.js';
 import { Login, Home, Movies, Community, Chat } from './pages.jsx';
+import Logo from './Logo.jsx';
 
 const AuthCtx = createContext(null);
 export const useAuth = () => useContext(AuthCtx);
@@ -38,7 +39,7 @@ function Nav() {
   const nav = useNavigate();
   return (
     <header className="nav">
-      <span className="brand">CineComunidade</span>
+      <span className="brand"><Logo size={30} /> Playbloom</span>
       <nav>
         <NavLink to="/" end>Início</NavLink>
         <NavLink to="/filmes">Filmes</NavLink>
